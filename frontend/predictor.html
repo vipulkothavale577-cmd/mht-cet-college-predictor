@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Predictor — MHT-CET College Predictor</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎫</text></svg>">
+<link rel="stylesheet" href="style-v2.css">
+</head>
+<body>
+
+<nav class="nav-v2">
+  <div class="nav-brand"><span class="dot"></span> MHT-CET Predictor</div>
+  <div class="nav-links-v2">
+    <a href="index.html">Home</a>
+    <a href="predictor.html" class="active">Predictor</a>
+    <a href="colleges.html">Browse Colleges</a>
+    <a href="about.html">About</a>
+  </div>
+</nav>
+
+<div class="page-v2">
+  <div class="section-head-v2" style="text-align:center; max-width:640px; margin:0 auto 40px;">
+    <p class="section-eyebrow-v2">THE PREDICTOR</p>
+    <h1 class="section-title-v2">Enter your percentile</h1>
+  </div>
+
+  <div class="ticket">
+    <div class="ticket-header">
+      <div class="ticket-header-left">
+        <span>🏫</span>
+        <span>MHT-CET COLLEGE PREDICTOR &mdash; CAP ROUND</span>
+      </div>
+      <span class="serial" id="serial"></span>
+    </div>
+
+    <div class="ticket-body">
+      <div class="stub">
+        <p class="stub-title">Candidate Snapshot</p>
+        <dl class="stub-list">
+          <div><dt>Percentile</dt><dd id="snapPercentile">--.--</dd></div>
+          <div><dt>Category</dt><dd id="snapCategory">GOPENS</dd></div>
+          <div><dt>Seat Pool</dt><dd id="snapSeatPool">Gender Neutral</dd></div>
+          <div><dt>Branches</dt><dd id="snapBranches">Any</dd></div>
+          <div><dt>City</dt><dd id="snapCity">Any</dd></div>
+        </dl>
+      </div>
+
+      <form id="predictForm" class="form">
+        <div class="field">
+          <label for="percentile">MHT-CET Percentile</label>
+          <input type="number" id="percentile" step="0.0000001" min="0" max="100" placeholder="e.g. 88.5" />
+        </div>
+
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="GOPENS">GOPENS (Open/General)</option>
+            <option value="GOBCS">GOBCS (OBC)</option>
+            <option value="GSCS">GSCS (SC)</option>
+            <option value="GSTS">GSTS (ST)</option>
+            <option value="GVJS">GVJS (VJ/DT)</option>
+            <option value="GNT1S">GNT1S (NT-B)</option>
+            <option value="EWS">EWS</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Branch (select any)</label>
+          <div class="multiselect" id="branchMultiselect">
+            <button type="button" class="multiselect-toggle" id="branchToggle">
+              <span id="branchToggleLabel">Any branch</span>
+              <span class="chevron">&#9662;</span>
+            </button>
+            <div class="multiselect-panel" id="branchPanel" hidden>
+              <input type="text" id="branchSearch" placeholder="Search branches..." class="branch-search" />
+              <div class="pills" id="branchPills"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Seat Pool</label>
+          <div class="radio-row">
+            <label class="radio"><input type="radio" name="seatPool" value="Gender Neutral" checked> Gender Neutral</label>
+            <label class="radio"><input type="radio" name="seatPool" value="Female"> Female</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="yearSelect">Admission Year</label>
+          <select id="yearSelect">
+            <option value="">All years</option>
+            <option value="">2026</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="city">District</label>
+          <select id="city">
+            <option value="">Any district</option>
+            <option>Ahmednagar</option><option>Akola</option><option>Amravati</option><option>Aurangabad</option>
+            <option>Beed</option><option>Bhandara</option><option>Buldhana</option><option>Chandrapur</option>
+            <option>Dhule</option><option>Gadchiroli</option><option>Gondia</option><option>Hingoli</option>
+            <option>Jalgaon</option><option>Jalna</option><option>Kolhapur</option><option>Latur</option>
+            <option>Mumbai</option><option>Mumbai Suburban</option><option>Nagpur</option><option>Nanded</option>
+            <option>Nandurbar</option><option>Nashik</option><option>Osmanabad</option><option>Palghar</option>
+            <option>Parbhani</option><option>Pune</option><option>Raigad</option><option>Ratnagiri</option>
+            <option>Sangli</option><option>Satara</option><option>Sindhudurg</option><option>Solapur</option>
+            <option>Thane</option><option>Wardha</option><option>Washim</option><option>Yavatmal</option>
+          </select>
+        </div>
+
+        <p class="error" id="errorMsg"></p>
+
+        <button type="submit" class="predict-btn magnetic">🖋️ PREDICT MY COLLEGES</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="results" id="results"></div>
+
+<p class="disclaimer-v2"> <br> <br> <br><br> <br> <br>Predictions are based on official CAP cutoff data and are estimates only — actual cutoffs vary each year. Always cross-check with official DTE Maharashtra / CET Cell sources before finalizing your CAP preferences.</p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="cursor.js"></script>
+<script src="chatbot.js"></script>
+<script src="script.js"></script>
+<script>
+  gsap.from(".nav-v2", { y: -30, opacity: 0, duration: 0.5, ease: "power3.out" });
+  gsap.from(".section-head-v2", { y: 20, opacity: 0, duration: 0.5, delay: 0.1, ease: "power3.out" });
+  gsap.from(".ticket", { y: 24, opacity: 0, duration: 0.6, delay: 0.2, ease: "power3.out" });
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About — MHT-CET College Predictor</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎫</text></svg>">
+<link rel="stylesheet" href="style-v2.css">
+</head>
+<body>
+
+<nav class="nav-v2">
+  <div class="nav-brand"><span class="dot"></span> MHT-CET Predictor</div>
+  <div class="nav-links-v2">
+    <a href="index.html">Home</a>
+    <a href="predictor.html">Predictor</a>
+    <a href="colleges.html">Browse Colleges</a>
+    <a href="about.html" class="active">About</a>
+  </div>
+</nav>
+
+<div class="about-content">
+  <h1 class="page-title">About This Project</h1>
+  <p class="about-lead">A rule-based MHT-CET CAP admission eligibility tool built as a college mini-project — real cutoff data and straightforward filtering logic.</p>
+
+  <h2 class="section-title-left">How Predictions Work</h2>
+  <p class="about-text">You enter your MHT-CET percentile, category, and optional branch/district filters. The backend compares your percentile against every college+branch+category+round combination in the database and returns matches where <code>your percentile &ge; that seat's cutoff percentile</code> — meaning a candidate with your score would have been admitted in that round.</p>
+  <p class="about-text">Results are tagged for quick reading:</p>
+  <ul class="about-list">
+    <li><span class="tag safe">SAFE</span> — your percentile is 3+ points above the cutoff</li>
+    <li><span class="tag moderate">MODERATE</span> — within 1–3 points of the cutoff</li>
+    <li><span class="tag aspirational">ASPIRATIONAL</span> — you'd have just barely made it (under 1 point margin)</li>
+  </ul>
+
+  <h2 class="section-title-left">Data Source</h2>
+  <p class="about-text">All cutoff data is extracted directly from official State CET Cell, Maharashtra cutoff PDFs — the same documents DTE Maharashtra publishes after each CAP round, across all 4 rounds. Nothing is estimated or crowdsourced.</p>
+
+  <h2 class="section-title-left">Category Reference</h2>
+  <div class="results-table-wrap" style="margin-bottom: 24px;">
+    <table class="results-table">
+      <thead><tr><th>Code</th><th>Full Name</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="cutoff-cell">GOPENS</td><td>Open / General</td><td>All students eligible</td></tr>
+        <tr><td class="cutoff-cell">GOBCS</td><td>Other Backward Class</td><td>Requires Non-Creamy Layer certificate</td></tr>
+        <tr><td class="cutoff-cell">GSCS</td><td>Scheduled Caste</td><td>&nbsp;</td></tr>
+        <tr><td class="cutoff-cell">GSTS</td><td>Scheduled Tribe</td><td>&nbsp;</td></tr>
+        <tr><td class="cutoff-cell">GVJS</td><td>Vimukta Jati / NT-A</td><td>Formerly nomadic/denotified tribal groups</td></tr>
+        <tr><td class="cutoff-cell">GNT1S</td><td>Nomadic Tribe B</td><td>&nbsp;</td></tr>
+        <tr><td class="cutoff-cell">EWS</td><td>Economically Weaker Section</td><td>OPEN category only, income-based</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="about-text" style="font-size:13px; color:var(--text-dim);">Code format: first letter G/L = General/Ladies seat pool; suffix S/H/O (seen in the full dataset) = State-level / Home-University / Other-than-Home-University seats.</p>
+
+  <h2 class="section-title-left">Tech Stack</h2>
+  <ul class="about-list">
+    <li><strong>Frontend:</strong> Plain HTML, CSS, and JavaScript — no framework</li>
+    <li><strong>Backend:</strong> Node.js + Express</li>
+    <li><strong>Database:</strong> PostgreSQL</li>
+    <li><strong>Data pipeline:</strong> Official CAP cutoff PDFs, parsed and loaded into PostgreSQL</li>
+  </ul>
+
+   <h2 class="section-title-left">Project Team </h2>
+  <ul class="about-list">
+    <li><strong>Vipul Kothawale</strong> (Leader)</li>
+    <li><strong>Sanika Koli</strong> </li>
+    <li><strong>Namrata Mane</strong></li>
+    <!-- <li><strong>Data pipeline:</strong> Official CAP cutoff PDFs, parsed and loaded into PostgreSQL</li> -->
+  </ul>
+
+
+  <p class="disclaimer-v2" style="margin:32px 0 0; text-align:left; padding:0;">This is a student mini-project for academic evaluation, not an official DTE Maharashtra or CET Cell tool. Predictions are estimates based on past cutoff data — always verify with official sources before making CAP admission decisions.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="cursor.js"></script>
+<script src="chatbot.js"></script>
+<script>
+  gsap.from(".nav-v2", { y: -30, opacity: 0, duration: 0.5, ease: "power3.out" });
+  gsap.from(".about-content > *", { y: 16, opacity: 0, duration: 0.5, stagger: 0.06, delay: 0.1, ease: "power3.out" });
+</script>
+</body>
+</html>

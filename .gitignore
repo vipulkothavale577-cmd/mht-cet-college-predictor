@@ -1,0 +1,8 @@
+node_modules/
+.env
+.DS_Store
+archive/
+mht_cet_dump.sql
+mini_project.sql
+Mini_Project_Synopsis_Template.*
+first.ipynb

@@ -1,0 +1,17 @@
+{
+  "name": "mht-cet-college-predictor",
+  "version": "1.0.0",
+  "description": "MHT-CET College Predictor — Express + PostgreSQL, serves its own frontend",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "seed": "node backend/seed.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^4.19.2",
+    "pg": "^8.11.5"
+  }
+}

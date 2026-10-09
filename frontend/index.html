@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MHT-CET College Predictor</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎫</text></svg>">
+<link rel="stylesheet" href="style-v2.css">
+</head>
+<body>
+
+<nav class="nav-v2">
+  <div class="nav-brand"><span class="dot"></span> MHT-CET Predictor</div>
+  <div class="nav-links-v2">
+    <a href="index.html" class="active">Home</a>
+    <a href="predictor.html">Predictor</a>
+    <a href="colleges.html">Browse Colleges</a>
+    <a href="about.html">About</a>
+  </div>
+</nav>
+
+<section class="hero-v2">
+  <div class="hero-copy">
+    <p class="eyebrow-v2"><span class="pulse"></span> LIVE CAP 2025 CUTOFF DATA</p>
+    <h1 class="hero-title-v2">Know your odds<br>before you <span class="grad">lock a seat.</span></h1>
+    <p class="hero-sub-v2">Enter your MHT-CET percentile and category. We check it against every real CAP round cutoff — across all 4 rounds, 350+ colleges — and tell you exactly where you stand.</p>
+    <div class="cta-row">
+      <a href="predictor.html" class="cta-v2 magnetic">Predict Your College &rarr;</a>
+      <a href="colleges.html" class="cta-ghost magnetic">Browse Colleges</a>
+    </div>
+  </div>
+
+  <div class="radar-wrap">
+    <div class="radar-panel" id="radarPanel">
+      <svg class="radar-svg" viewBox="0 0 200 200">
+        <defs>
+          <linearGradient id="radarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#5eead4"/>
+            <stop offset="100%" stop-color="#93f5e6"/>
+          </linearGradient>
+        </defs> 
+        <circle class="radar-track" cx="100" cy="100" r="82"/>
+        <circle class="radar-arc" id="radarArc" cx="100" cy="100" r="82"
+          stroke-dasharray="515" stroke-dashoffset="515"
+          transform="rotate(-90 100 100)"/>
+        <text x="100" y="95" text-anchor="middle" class="radar-value">94.47</text>
+        <text x="100" y="118" text-anchor="middle" class="radar-label">PERCENTILE</text>
+      </svg>
+      <p class="radar-caption">Example: 94.47%ile in GOPENS matches 40+ real seats</p>
+      <span class="radar-tier">● SAFE ZONE</span>
+    </div>
+  </div>
+</section>
+
+<section class="stats-v2">
+  <div class="stat-card">
+    <div class="stat-num-v2" id="statColleges">--</div>
+    <div class="stat-label-v2">Colleges Tracked</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num-v2">4</div>
+    <div class="stat-label-v2">CAP Rounds Tracked</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num-v2">7</div>
+    <div class="stat-label-v2">Categories</div>
+  </div>
+</section>
+
+<section class="section-v2">
+  <div class="section-head-v2">
+    <p class="section-eyebrow-v2">WHY THIS, NOT A SPREADSHEET</p>
+    <h2 class="section-title-v2">Built on real data, not guesses</h2>
+  </div>
+  <div class="feature-grid-v2">
+    <div class="feature-card-v2">
+      <span class="feature-icon-v2">📡</span>
+      <p class="feature-title-v2">Real CAP Data</p>
+      <p class="feature-desc-v2">Every cutoff extracted directly from official DTE Maharashtra CAP round PDFs.</p>
+    </div>
+    <div class="feature-card-v2">
+      <span class="feature-icon-v2">🎯</span>
+      <p class="feature-title-v2">Safe / Moderate / Aspirational</p>
+      <p class="feature-desc-v2">Results tagged by margin above cutoff, so you know exactly where you stand.</p>
+    </div>
+    <div class="feature-card-v2">
+      <span class="feature-icon-v2">🗺️</span>
+      <p class="feature-title-v2">District-Aware</p>
+      <p class="feature-desc-v2">Filter by any of Maharashtra's 36 districts to find colleges near you.</p>
+    </div>
+    <div class="feature-card-v2">
+      <span class="feature-icon-v2">🆓</span>
+      <p class="feature-title-v2">Free, No Login</p>
+      <p class="feature-desc-v2">No sign-up, no OTP. Enter your score, see results instantly.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-v2">
+  <div class="section-head-v2">
+    <p class="section-eyebrow-v2">THE PROCESS</p>
+    <h2 class="section-title-v2">From percentile to prediction</h2>
+  </div>
+  <div class="signal-path">
+    <div class="signal-step">
+      <div class="signal-num">01</div>
+      <p class="signal-title">Enter your percentile</p>
+      <p class="signal-desc">Your MHT-CET score, exactly as on your scorecard.</p>
+    </div>
+    <div class="signal-step">
+      <div class="signal-num">02</div>
+      <p class="signal-title">Pick category &amp; branch</p>
+      <p class="signal-desc">Filter by reservation category and course preference.</p>
+    </div>
+    <div class="signal-step">
+      <div class="signal-num">03</div>
+      <p class="signal-title">We check real cutoffs</p>
+      <p class="signal-desc">Matched against actual CAP round data, college by college.</p>
+    </div>
+    <div class="signal-step">
+      <div class="signal-num">04</div>
+      <p class="signal-title">See your safe picks</p>
+      <p class="signal-desc">Results tagged so you know exactly where you stand.</p>
+    </div>
+  </div>
+</section>
+
+<p class="disclaimer-v2">Predictions are based on official CAP cutoff data and are estimates only — actual cutoffs vary each year. Always cross-check with official DTE Maharashtra / CET Cell sources before finalizing your CAP preferences.</p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="cursor.js"></script>
+<script src="chatbot.js"></script>
+<script>
+  // Live college count (existing functionality, preserved)
+  fetch("/api/stats")
+    .then((res) => res.json())
+    .then((stats) => { document.getElementById("statColleges").textContent = stats.colleges; })
+    .catch(() => { document.getElementById("statColleges").textContent = "350+"; });
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Page-load entrance sequence
+  const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+  tl.from(".nav-v2", { y: -40, opacity: 0, duration: 0.5 })
+    .from(".eyebrow-v2", { y: 16, opacity: 0, duration: 0.5 }, "-=0.2")
+    .from(".hero-title-v2", { y: 24, opacity: 0, duration: 0.6 }, "-=0.3")
+    .from(".hero-sub-v2", { y: 16, opacity: 0, duration: 0.5 }, "-=0.4")
+    .from(".cta-row a", { y: 16, opacity: 0, duration: 0.4 }, "-=0.3")
+    .from(".radar-panel", { scale: 0.9, opacity: 0, duration: 0.6 }, "-=0.5");
+
+  // Animate the radar arc filling in to 88.5%
+  const circumference = 515;
+  const pct = 0.885;
+  gsap.to("#radarArc", {
+    strokeDashoffset: circumference * (1 - pct),
+    duration: 1.4,
+    delay: 0.6,
+    ease: "power2.out",
+  });
+
+  // Scroll-triggered reveals for cards
+  gsap.utils.toArray(".stat-card, .feature-card-v2, .signal-step").forEach((el, i) => {
+    gsap.from(el, {
+      y: 24,
+      opacity: 0,
+      duration: 0.6,
+      ease: "power3.out",
+      scrollTrigger: { trigger: el, start: "top 88%" },
+      delay: (i % 4) * 0.05,
+    });
+  });
+</script>
+</body>
+</html>
